@@ -16,7 +16,11 @@ import {
   CardTitle,
   CardDescription,
 } from "@/components/ui/card";
-import { ChartTooltipContent } from "@/components/ui/chart";
+import {
+  ChartTooltipContent,
+  ChartContainer,
+  type ChartConfig,
+} from "@/components/ui/chart";
 
 const chartData = [
   { month: "Jan", value: 4000 },
@@ -27,6 +31,13 @@ const chartData = [
   { month: "Jun", value: 4400 },
 ];
 
+const chartConfig = {
+  value: {
+    label: "S&P 500",
+    color: "hsl(var(--accent))",
+  },
+} satisfies ChartConfig;
+
 export function MarketTrendsChart() {
   return (
     <Card>
@@ -36,21 +47,22 @@ export function MarketTrendsChart() {
       </CardHeader>
       <CardContent>
         <div className="h-[300px] w-full">
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
             <AreaChart
               data={chartData}
               margin={{ top: 5, right: 20, left: -10, bottom: 5 }}
+              accessibilityLayer
             >
               <defs>
                 <linearGradient id="colorUv" x1="0" y1="0" x2="0" y2="1">
                   <stop
                     offset="5%"
-                    stopColor="hsl(var(--accent))"
+                    stopColor="var(--color-value)"
                     stopOpacity={0.8}
                   />
                   <stop
                     offset="95%"
-                    stopColor="hsl(var(--accent))"
+                    stopColor="var(--color-value)"
                     stopOpacity={0}
                   />
                 </linearGradient>
@@ -83,13 +95,13 @@ export function MarketTrendsChart() {
               <Area
                 type="monotone"
                 dataKey="value"
-                stroke="hsl(var(--accent))"
+                stroke="var(--color-value)"
                 fillOpacity={1}
                 fill="url(#colorUv)"
                 strokeWidth={2}
               />
             </AreaChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </div>
       </CardContent>
     </Card>
