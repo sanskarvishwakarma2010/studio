@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Card,
   CardHeader,
@@ -23,6 +23,12 @@ export function TrendReport() {
   const [report, setReport] = useState('');
   const [query, setQuery] = useState('tech stocks Q3 2024');
   const { toast } = useToast();
+    const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -57,17 +63,19 @@ export function TrendReport() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <Input
-            placeholder="e.g., renewable energy stocks"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-          <Button type="submit" disabled={isLoading} className="w-full">
-            {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            Generate Report
-          </Button>
-        </form>
+        {isClient ? (
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <Input
+              placeholder="e.g., renewable energy stocks"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+            <Button type="submit" disabled={isLoading} className="w-full">
+              {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              Generate Report
+            </Button>
+          </form>
+        ): null}
         {(isLoading || report) && (
           <ScrollArea className="mt-4 h-32 rounded-md border p-4">
             {isLoading && (

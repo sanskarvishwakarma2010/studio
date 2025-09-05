@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Card,
   CardHeader,
@@ -49,6 +49,12 @@ export function RecentNews() {
   const [isLoading, setIsLoading] = useState(false);
   const [summary, setSummary] = useState('');
   const { toast } = useToast();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
 
   const handleSummarize = async () => {
     setIsLoading(true);
@@ -100,10 +106,12 @@ export function RecentNews() {
         )}
       </CardContent>
       <CardFooter>
+      {isClient ? (
         <Button onClick={handleSummarize} disabled={isLoading} className="w-full">
           {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
           {isLoading ? 'Summarizing...' : 'Generate AI Summary'}
         </Button>
+      ) : null}
       </CardFooter>
     </Card>
   );

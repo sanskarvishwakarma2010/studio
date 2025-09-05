@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Card,
   CardHeader,
@@ -35,6 +35,11 @@ export function RiskAssessment() {
     '60% in large-cap tech stocks (AAPL, MSFT), 20% in an S&P 500 ETF, 10% in bonds, and 10% in emerging market funds.'
   );
   const { toast } = useToast();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -70,18 +75,20 @@ export function RiskAssessment() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <Textarea
-            placeholder="Describe your investment portfolio..."
-            value={portfolio}
-            onChange={(e) => setPortfolio(e.target.value)}
-            rows={3}
-          />
-          <Button type="submit" disabled={isLoading} className="w-full">
-            {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            Assess Risk
-          </Button>
-        </form>
+        {isClient ? (
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <Textarea
+              placeholder="Describe your investment portfolio..."
+              value={portfolio}
+              onChange={(e) => setPortfolio(e.target.value)}
+              rows={3}
+            />
+            <Button type="submit" disabled={isLoading} className="w-full">
+              {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              Assess Risk
+            </Button>
+          </form>
+        ) : null}
         {(isLoading || assessment || error) && (
           <div className="mt-4 rounded-md border">
             {isLoading && (
